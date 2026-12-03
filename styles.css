@@ -715,3 +715,19 @@ img { max-width: 100%; display: block; }
   .projects-grid { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
 }
+.edu-score {
+  font-weight: 600;
+  color: #e63950; /* matches your red accent; change if needed */
+  margin-bottom: 0.5rem;
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 1.5rem;
+}
+
+.cert-btn {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
