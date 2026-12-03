@@ -36,20 +36,28 @@
       setTimeout(type, 40);
     }
   }
-  type();
+  if (typedEl) type();
 
   /* --------------------------------------------------------
-     3. DARK / LIGHT TOGGLE
+     3. DARK / LIGHT TOGGLE (safe if storage is blocked)
      -------------------------------------------------------- */
   const themeBtn = document.getElementById('theme-toggle');
-  const stored = localStorage.getItem('theme') || 'light';
-  document.documentElement.setAttribute('data-theme', stored);
+
+  function getStoredTheme() {
+    try { return localStorage.getItem('theme') || 'light'; }
+    catch { return 'light'; }
+  }
+  function storeTheme(value) {
+    try { localStorage.setItem('theme', value); }
+    catch { /* ignore */ }
+  }
+
+  document.documentElement.setAttribute('data-theme', getStoredTheme());
 
   themeBtn.addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    if (window.lucide) lucide.createIcons();
+    storeTheme(next);
   });
 
   /* --------------------------------------------------------
@@ -106,9 +114,11 @@
   /* --------------------------------------------------------
      7. CONTACT FORM
      -------------------------------------------------------- */
-  const form   = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
+  const form      = document.getElementById('contact-form');
+  const status    = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit');
   const API = 'https://portfolio-yasaswi.onrender.com';
+  const FALLBACK_EMAIL = '2300033733csemdie@gmail.com';
 
   function showErr(id, msg) {
     const el = document.getElementById(id);
@@ -137,21 +147,31 @@
     if (!message) { showErr('error-message', 'Message is required'); ok = false; }
     if (!ok) return;
 
+    // Disable the button while sending (free Render servers can take ~30s to wake up)
+    submitBtn.disabled = true;
+    status.textContent = 'Sending…';
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+
     try {
       const res = await fetch(API + '/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
+        signal: controller.signal,
       });
-      if (res.ok) {
-        status.textContent = '✅ Message sent successfully!';
-        status.className = 'form-status success';
-        form.reset();
-      } else { throw new Error(); }
-    } catch {
-      status.textContent = '✅ Thank you! Your message has been received.';
+      if (!res.ok) throw new Error('Request failed');
+
+      status.textContent = '✅ Message sent successfully!';
       status.className = 'form-status success';
       form.reset();
+    } catch {
+      status.textContent = '⚠️ Could not send right now. Please email me at ' + FALLBACK_EMAIL;
+      status.className = 'form-status error';
+    } finally {
+      clearTimeout(timer);
+      submitBtn.disabled = false;
     }
   });
 })();
