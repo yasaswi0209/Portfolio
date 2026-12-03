@@ -9,6 +9,28 @@
     content="Portfolio of Navuluru Bala Yasaswi — Aspiring Software Developer, AI & ML Enthusiast. Explore projects, skills, and get in touch." />
   <meta name="keywords" content="Navuluru Bala Yasaswi, Software Developer, AI, ML, Python, Portfolio" />
   <meta name="author" content="Navuluru Bala Yasaswi" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Favicon (inline SVG, no extra file needed) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EY%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Navuluru Bala Yasaswi" />
+  <meta property="og:title" content="Navuluru Bala Yasaswi | Software Developer Portfolio" />
+  <meta property="og:description"
+    content="Aspiring Software Developer & AI/ML enthusiast. Explore my projects, skills and achievements." />
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/ss1.png" />
+  <meta property="og:image:alt" content="Navuluru Bala Yasaswi portfolio preview" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Navuluru Bala Yasaswi | Software Developer Portfolio" />
+  <meta name="twitter:description"
+    content="Aspiring Software Developer & AI/ML enthusiast. Explore my projects, skills and achievements." />
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/ss1.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,6 +54,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#coding" class="nav-link">Coding</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#achievements" class="nav-link">Achievements</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -73,17 +96,30 @@
         </div>
 
         <div class="hero-socials">
-          <a href="https://github.com/yasaswi0209" target="_blank">
-            <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" width="30">
+          <a href="https://github.com/yasaswi0209" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" width="30" alt="GitHub">
           </a>
-
-          <a href="https://linkedin.com/in/navuluru-bala-yasaswi" target="_blank">
-            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30">
+          <a href="https://linkedin.com/in/navuluru-bala-yasaswi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30" alt="LinkedIn">
+          </a>
+          <a href="https://leetcode.com/u/yasaswi_0209/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode" class="social-chip">
+            <i data-lucide="code-2"></i> LeetCode
+          </a>
+          <a href="https://www.codechef.com/users/klu_230033733" target="_blank" rel="noopener noreferrer" aria-label="CodeChef" title="CodeChef" class="social-chip">
+            <i data-lucide="terminal"></i> CodeChef
           </a>
         </div>
       </div>
 
       <div class="hero-visual">
+        <!-- Profile photo (loaded from the repo) -->
+        <div class="profile-card">
+          <div class="profile-ring">
+            <img src="PROFILE%20PIC%20updated.jpeg" alt="Portrait of Navuluru Bala Yasaswi" class="profile-img" width="320" height="320" />
+          </div>
+          <span class="profile-badge"><span class="profile-badge-dot"></span> Open to opportunities</span>
+        </div>
+
         <div class="hero-code-window">
           <div class="code-dots">
             <span class="dot dot-red"></span>
@@ -286,8 +322,15 @@
       <div class="projects-grid">
         <!-- Project: AI Insurance (Highlighted) -->
         <article class="project-card project-card--highlight" id="project-insurance">
-          <div class="project-banner project-banner--dark">
-            <i data-lucide="shield-check"></i>
+          <div class="project-banner project-banner--dark project-banner--image">
+            <a href="https://zensurex.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-shot-link"
+              aria-label="Open Zensurex live demo">
+              <!-- Screenshot from the repo (ss1.png). Falls back to "ss1", then a live screenshot -->
+              <img src="ss1.png"
+                alt="Screenshot of the Zensurex AI insurance platform"
+                class="project-shot" loading="lazy"
+                onerror="if(!this.dataset.t){this.dataset.t='1';this.src='ss1';}else{this.onerror=null;this.src='https://image.thum.io/get/width/1200/crop/750/https://zensurex.vercel.app/';}" />
+            </a>
             <span class="highlight-badge">⭐ Featured</span>
           </div>
           <div class="project-body">
@@ -401,8 +444,40 @@
     </div>
   </section>
 
+  <!-- ===== CODING PROFILES ===== -->
+  <section id="coding" class="coding section">
+    <div class="container">
+      <h2 class="section-title">Coding Profiles</h2>
+      <p class="section-subtitle">Where I practice problem solving</p>
+
+      <div class="coding-grid">
+        <a href="https://leetcode.com/u/yasaswi_0209/" target="_blank" rel="noopener noreferrer"
+          class="card coding-card" id="coding-leetcode">
+          <div class="coding-icon coding-icon--leetcode"><i data-lucide="code-2"></i></div>
+          <div class="coding-info">
+            <h3>LeetCode</h3>
+            <p class="coding-handle">@yasaswi_0209</p>
+            <p class="coding-desc">Data structures & algorithms practice and contest problems.</p>
+          </div>
+          <span class="coding-arrow"><i data-lucide="arrow-up-right"></i></span>
+        </a>
+
+        <a href="https://www.codechef.com/users/klu_230033733" target="_blank" rel="noopener noreferrer"
+          class="card coding-card" id="coding-codechef">
+          <div class="coding-icon coding-icon--codechef"><i data-lucide="terminal"></i></div>
+          <div class="coding-info">
+            <h3>CodeChef</h3>
+            <p class="coding-handle">@klu_230033733</p>
+            <p class="coding-desc">Competitive programming contests and rated rounds.</p>
+          </div>
+          <span class="coding-arrow"><i data-lucide="arrow-up-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== EDUCATION ===== -->
-  <section id="education" class="education section">
+  <section id="education" class="education section bg-white">
     <div class="container">
       <h2 class="section-title">Education</h2>
       <p class="section-subtitle">My academic journey</p>
@@ -447,7 +522,7 @@
   </section>
 
   <!-- ===== ACHIEVEMENTS ===== -->
-  <section id="achievements" class="achievements section bg-white">
+  <section id="achievements" class="achievements section">
     <div class="container">
       <h2 class="section-title">Achievements</h2>
       <p class="section-subtitle">Milestones I'm proud of</p>
@@ -478,7 +553,7 @@
   </section>
 
   <!-- ===== CONTACT ===== -->
-  <section id="contact" class="contact section">
+  <section id="contact" class="contact section bg-white">
     <div class="container">
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-subtitle">Have a question or want to work together?</p>
@@ -542,6 +617,10 @@
             data-lucide="github"></i></a>
         <a href="https://linkedin.com/in/navuluru-bala-yasaswi" target="_blank" rel="noopener noreferrer"
           aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="https://leetcode.com/u/yasaswi_0209/" target="_blank" rel="noopener noreferrer"
+          aria-label="LeetCode"><i data-lucide="code-2"></i></a>
+        <a href="https://www.codechef.com/users/klu_230033733" target="_blank" rel="noopener noreferrer"
+          aria-label="CodeChef"><i data-lucide="terminal"></i></a>
         <a href="mailto:2300033733csemdie@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
       </div>
     </div>
