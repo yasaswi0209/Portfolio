@@ -981,3 +981,15 @@ img { max-width: 100%; display: block; }
 }
 .pipe-arrow { color: var(--primary); font-weight: 700; }
 .pipeline-note { text-align: center; font-size: 0.8rem; color: var(--body); }
+.hero .hero-sub { color: var(--body); line-height: 1.8; max-width: 540px; }
+@media (max-width: 960px) { .hero .hero-sub { margin-left: auto; margin-right: auto; } }
+
+.brand-icon { width: 20px; height: 20px; object-fit: contain; }
+[data-theme="dark"] .brand-github { filter: invert(1); }
+[data-theme="dark"] .brand-codechef { filter: brightness(2); }
+
+.coding-icon--brand { background: var(--bg); border: 1px solid var(--border); }
+.coding-icon--brand img { width: 28px; height: 28px; }
+
+.footer-socials { flex-wrap: wrap; justify-content: center; }
+.footer-socials a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; }
