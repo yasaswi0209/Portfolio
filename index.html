@@ -16,6 +16,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EY%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+  <!-- TODO: replace YOUR-DOMAIN.com with your real deployed URL -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Navuluru Bala Yasaswi" />
   <meta property="og:title" content="Navuluru Bala Yasaswi | Software Developer Portfolio" />
@@ -37,10 +38,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (version pinned so brand icons like github/linkedin keep working) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <link rel="stylesheet" href="styles.css" />
+  <!-- Layout fixes: must come AFTER styles.css -->
+  <link rel="stylesheet" href="fixes.css" />
 </head>
 
 <body>
@@ -115,7 +118,7 @@
         <!-- Profile photo (loaded from the repo) -->
         <div class="profile-card">
           <div class="profile-ring">
-            <img src="PROFILE%20PIC%20updated.jpeg" alt="Portrait of Navuluru Bala Yasaswi" class="profile-img" width="320" height="320" />
+            <img src="PROFILE%20PIC%20updated.jpeg" alt="Portrait of Navuluru Bala Yasaswi" class="profile-img" width="240" height="240" />
           </div>
           <span class="profile-badge"><span class="profile-badge-dot"></span> Open to opportunities</span>
         </div>
@@ -131,7 +134,8 @@
         self.name = <span class="str">"Yasaswi"</span>
         self.ml = [<span class="str">"RandomForest"</span>,
             <span class="str">"XGBoost"</span>, <span class="str">"LightGBM"</span>]
-        self.nlp = [<span class="str">"TF-IDF"</span>, <span class="str">"Cosine"</span>]
+        self.nlp = [<span class="str">"TF-IDF"</span>,
+            <span class="str">"Cosine"</span>]
         self.api = [<span class="str">"FastAPI"</span>]
 
     <span class="kw">def</span> <span class="fn">build</span>(self):
@@ -183,6 +187,17 @@
     <div class="container">
       <h2 class="section-title">About Me</h2>
       <p class="section-subtitle">Get to know me better</p>
+
+      <!-- NEW: small photo + one-line bio -->
+      <div class="about-intro">
+        <div class="about-intro-photo">
+          <img src="PROFILE%20PIC%20updated.jpeg" alt="Navuluru Bala Yasaswi" loading="lazy" />
+        </div>
+        <p class="about-intro-text">
+          B.Tech Computer Science student at KL University, passionate about AI &amp; machine learning,
+          full-stack development and building products that solve real problems.
+        </p>
+      </div>
 
       <div class="about-grid">
         <div class="card">
@@ -325,11 +340,11 @@
           <div class="project-banner project-banner--dark project-banner--image">
             <a href="https://zensurex.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-shot-link"
               aria-label="Open Zensurex live demo">
-              <!-- Screenshot from the repo (ss1.png). Falls back to "ss1", then a live screenshot -->
+              <!-- Uses ss1.png from the repo; if missing, falls back to a live screenshot of the site -->
               <img src="ss1.png"
                 alt="Screenshot of the Zensurex AI insurance platform"
                 class="project-shot" loading="lazy"
-                onerror="if(!this.dataset.t){this.dataset.t='1';this.src='ss1';}else{this.onerror=null;this.src='https://image.thum.io/get/width/1200/crop/750/https://zensurex.vercel.app/';}" />
+                onerror="this.onerror=null;this.src='https://image.thum.io/get/width/1200/crop/750/https://zensurex.vercel.app/';" />
             </a>
             <span class="highlight-badge">⭐ Featured</span>
           </div>
@@ -380,7 +395,7 @@
           </div>
         </article>
 
-        <!-- Project 1 -->
+        <!-- Project: Tic Tac Toe -->
         <article class="project-card" id="project-tictactoe">
           <div class="project-banner project-banner--red">
             <i data-lucide="gamepad-2"></i>
@@ -400,7 +415,7 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
+        <!-- Project: SKILLGO -->
         <article class="project-card" id="project-skillgo">
           <div class="project-banner project-banner--blue">
             <i data-lucide="briefcase"></i>
@@ -420,7 +435,7 @@
           </div>
         </article>
 
-        <!-- Project 3 -->
+        <!-- Project: AI Resume Skill Matcher -->
         <article class="project-card" id="project-resumematcher">
           <div class="project-banner project-banner--green">
             <i data-lucide="file-search"></i>
@@ -469,6 +484,11 @@
             <h3>CodeChef</h3>
             <p class="coding-handle">@klu_230033733</p>
             <p class="coding-desc">Competitive programming contests and rated rounds.</p>
+            <div class="coding-stats">
+              <span class="coding-stat">200+ problems solved</span>
+              <span class="coding-stat">40+ contests</span>
+              <span class="coding-stat">Peak rating 1504</span>
+            </div>
           </div>
           <span class="coding-arrow"><i data-lucide="arrow-up-right"></i></span>
         </a>
